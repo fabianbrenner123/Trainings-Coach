@@ -1,0 +1,8 @@
+
+:root{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}button,nav a,h1,h2,h3{-webkit-user-select:none;user-select:none}
+header{padding-top:var(--st)}#scan .st{padding-top:calc(14px + var(--st))}#nav{z-index:5}
+@media(max-width:680px){#nav{padding-bottom:var(--sb)}body{padding-bottom:calc(64px + var(--sb))}#rest{bottom:calc(72px + var(--sb))}}
+#intro{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:calc(28px + var(--st)) 20px calc(28px + var(--sb))}#intro>form{max-width:520px;margin:auto}#intro .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#intro .row button{flex:1 1 100%}
+details.tip summary{padding-block:2px}
+@media(max-width:680px){.days button{flex:1 1 40%}}

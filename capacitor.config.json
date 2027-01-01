@@ -1,0 +1,7 @@
+{
+  "appId": "de.trainingscoach.app",
+  "appName": "Trainings-Coach",
+  "webDir": "www",
+  "backgroundColor": "#222426",
+  "ios": { "contentInset": "never" }
+}

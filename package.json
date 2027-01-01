@@ -1,0 +1,29 @@
+{
+  "name": "trainings-coach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Training, Ernährung und Fortschritt. Alle Daten bleiben auf dem Gerät.",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "npm run build && cap sync",
+    "ios": "npm run sync && cap open ios",
+    "android": "npm run sync && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/share": "9.0.2",
+    "@capgo/capacitor-health": "9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@zxing/library": "0.21.3",
+    "esbuild": "0.28.2"
+  }
+}
