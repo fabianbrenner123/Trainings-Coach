@@ -6,3 +6,4 @@ header{padding-top:var(--st)}#scan .st{padding-top:calc(14px + var(--st))}#nav{z
 #intro{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:calc(28px + var(--st)) 20px calc(28px + var(--sb))}#intro>form{max-width:520px;margin:auto}#intro .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#intro .row button{flex:1 1 100%}
 details.tip summary{padding-block:2px}
 @media(max-width:680px){.days button{flex:1 1 40%}}
+svg.ch:empty{display:none}

@@ -1,7 +1,0 @@
-// Schritte aus der Zwischenablage (Kurzbefehl), denn Web-Apps dürfen Apple Health nicht lesen
-const leseSchritte=t=>{const z=String(t||'').trim().split(/\n+/).map(x=>x.trim()).filter(Boolean);if(z.length>1&&z.every(x=>/^\d/.test(x)))return{viele:1};const m=z.length==1&&z[0].match(/^(\d[\d.,]*)(?:\s*(?:count|steps?|schritte?|anzahl))?$/i);if(!m)return{};const r=m[1],n=Math.round(/^\d{1,3}([.,]\d{3})+$/.test(r)?+r.replace(/[.,]/g,''):+r.replace(',','.'));return n>0&&n<=100000?{n}:{}};
-$('pbox').hidden=!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1));
-$('pbtn').onclick=async()=>{const m=$('pmsg');let t;try{t=await navigator.clipboard.readText()}catch{m.textContent='Das Einfügen wurde nicht erlaubt. Tippe noch einmal und wähle „Einsetzen“, oder trag die Zahl oben ein.';return}
- const r=leseSchritte(t),d=iso(),alt=S.steps[d]||0;if(r.viele){m.textContent='Es kamen mehrere Werte an. Stell im Kurzbefehl bei „Gruppieren nach“ den Tag ein.';return}if(!r.n){m.textContent='In der Zwischenablage ist keine Schrittzahl. Führ zuerst den Kurzbefehl „Schritte“ aus.';return}
- if(r.n<alt){m.textContent=`Kopiert sind ${de(r.n)} Schritte, für heute stehen aber schon ${de(alt)} da. Führ den Kurzbefehl neu aus oder trag die Zahl oben ein.`;return}
- m.textContent=await save('lists/steps/'+d,{date:d,n:r.n})?`${de(r.n)} Schritte für heute eingetragen.`:'Speichern hat nicht geklappt. Versuch es noch einmal.'};
