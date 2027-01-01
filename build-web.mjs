@@ -10,6 +10,8 @@ h = einmal(h, '<div id="intro" role="dialog"', lies('src/web/inst.html', 'utf8')
 h = einmal(h, '</style>', '#inst{position:fixed;inset:0;z-index:31;background:var(--bg);overflow:auto;padding:calc(28px + var(--st)) 20px calc(28px + var(--sb))}#inst>div{max-width:520px;margin:auto}#inst ol{padding-left:24px;margin:18px 0}#inst li{margin:10px 0}#inst .row button{flex:1 1 100%}\n</style>');
 h = einmal(h, '<script src="nativ.js"></script>', '<script src="nativ.js"></script><script src="web.js"></script>');
 h = einmal(h, 'if(!p?.intro&&!p?.size)intro();', 'if(!p?.intro&&!p?.size)Installieren(intro);');
+h = einmal(h, '<p id="hmsg" class="mut" role="status"></p>', '<p id="hmsg" class="mut" role="status"></p>' + lies('src/web/schritte.html', 'utf8'));
+h = einmal(h, 'Nativ.healthDa().then(', lies('src/web/schritte.js', 'utf8') + 'Nativ.healthDa().then(');
 h = einmal(h, 'Datenschutz und Impressum</a>', 'Datenschutz</a>');
 schreib('web/index.html', h);
 let d = lies('web/datenschutz.html', 'utf8').replaceAll('Datenschutz und Impressum', 'Datenschutz');
