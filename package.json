@@ -6,6 +6,7 @@
   "description": "Training, Ernährung und Fortschritt. Alle Daten bleiben auf dem Gerät.",
   "scripts": {
     "build": "node build.mjs",
+    "web": "npm run build && node build-web.mjs",
     "sync": "npm run build && cap sync",
     "ios": "npm run sync && cap open ios",
     "android": "npm run sync && cap open android"

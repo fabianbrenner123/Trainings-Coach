@@ -17,6 +17,8 @@ window.Nativ = {
     return r.samples.map(s => ({ t: new Date(s.startDate), n: Math.round(s.value) })); },
   sichern: async (name, text) => {
     if (nativ) { const f = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 }); await Share.share({ title: 'Datensicherung', files: [f.uri] }); return; }
+    const d = new File([text], name, { type: 'application/json' });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [d] })) { await navigator.share({ files: [d] }); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },
   beiRueckkehr: f => { if (nativ) App.addListener('resume', f); },
   beiZurueck: f => { if (nativ) App.addListener('backButton', () => { if (!f()) App.minimizeApp(); }); },

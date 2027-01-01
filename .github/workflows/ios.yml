@@ -1,6 +1,5 @@
 name: iPhone-App
 on:
-  push: { branches: [main] }
   workflow_dispatch:
     inputs:
       hochladen: { description: "Zu TestFlight hochladen", type: boolean, default: false }

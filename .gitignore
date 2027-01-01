@@ -6,3 +6,4 @@ www/
 *.keystore
 *.jks
 .DS_Store
+/web/
